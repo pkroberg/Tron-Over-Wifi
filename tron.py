@@ -16,8 +16,8 @@ directions = {
 def move():
     data = request.json
     player = data.get('player')   # "player_1" or "player_2"
-    direction = data.get('direction')  # "up", "down", "left", "right"
-    if player in directions and direction in ("up", "down", "left", "right"):
+    direction = data.get('direction')  # "Up", "Down", "Left", "Right"
+    if player in directions and direction in ("Up", "Down", "Left", "Right"):
         directions[player] = direction
         return jsonify({"status": "ok"})
     return jsonify({"error": "invalid"}), 400
@@ -28,13 +28,13 @@ threading.Thread(target=lambda: app.run(port=5000), daemon=True).start()
 
 
 def apply_direction(player, direction):
-    if direction == "left" and player.heading() != 0:
+    if direction == "Left" and player.heading() != 0:
         player.setheading(180)
-    elif direction == "right" and player.heading() != 180:
+    elif direction == "Right" and player.heading() != 180:
         player.setheading(0)
-    elif direction == "up" and player.heading() != 270:
+    elif direction == "Up" and player.heading() != 270:
         player.setheading(90)
-    elif direction == "down" and player.heading() != 90:
+    elif direction == "Down" and player.heading() != 90:
         player.setheading(270)
 
 
